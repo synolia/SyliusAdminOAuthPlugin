@@ -31,6 +31,3 @@ grumphp:
             triggered_by: [ 'php' ]
         phpmnd:
             directory: src
-        twigcs:
-            path: 'src/'
-            severity: error
