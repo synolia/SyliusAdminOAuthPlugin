@@ -2,7 +2,7 @@ parameters:
     level: max
     paths:
         - ../src
-        - ../install/Application/src
+        - ../tests/TestApplication/src
     reportUnmatchedIgnoredErrors: false
     treatPhpDocTypesAsCertain: false
     bootstrapFiles:
@@ -14,3 +14,7 @@ parameters:
     ignoreErrors:
         - identifier: missingType.iterableValue
         - identifier: missingType.generics
+        # Used by the application AdminUser entity (tests/TestApplication/src when analysing with the configured paths)
+        -
+            identifier: trait.unused
+            path: ../src/Entity/User/CustomAdminUserTrait.php
