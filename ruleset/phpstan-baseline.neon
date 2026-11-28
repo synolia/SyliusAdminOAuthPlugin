@@ -1,0 +1,55 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Parameter \#2 \$driver of method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\Extension\\AbstractResourceExtension\:\:registerResources\(\) expects string, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../src/DependencyInjection/SynoliaSyliusAdminOauthExtension.php
+
+		-
+			message: '#^Parameter \#3 \$registeredResources of method Sylius\\Bundle\\ResourceBundle\\DependencyInjection\\Extension\\AbstractResourceExtension\:\:registerResources\(\) expects array, mixed given\.$#'
+			identifier: argument.type
+			count: 1
+			path: ../src/DependencyInjection/SynoliaSyliusAdminOauthExtension.php
+
+		-
+			message: '#^Call to an undefined method Sylius\\Component\\Core\\Model\\AdminUser\:\:setGoogleId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: ../src/Factory/AdminUserFactory.php
+
+		-
+			message: '#^Call to an undefined method Sylius\\Component\\Core\\Model\\AdminUser\:\:setHostedDomain\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: ../src/Factory/AdminUserFactory.php
+
+		-
+			message: '#^Call to an undefined method Sylius\\Component\\Core\\Model\\AdminUser\:\:setMicrosoftId\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: ../src/Factory/AdminUserFactory.php
+
+		-
+			message: '#^Call to method TheNetworg\\OAuth2\\Client\\Provider\\AzureResourceOwner\:\:getFirstName\(\) with incorrect case\: getFirstname$#'
+			identifier: method.nameCase
+			count: 1
+			path: ../src/Factory/AdminUserFactory.php
+
+		-
+			message: '#^Call to method TheNetworg\\OAuth2\\Client\\Provider\\AzureResourceOwner\:\:getLastName\(\) with incorrect case\: getLastname$#'
+			identifier: method.nameCase
+			count: 1
+			path: ../src/Factory/AdminUserFactory.php
+
+		-
+			message: '#^Parameter \#1 \$firstname of static method Synolia\\SyliusAdminOauthPlugin\\Factory\\AdminUserFactory\:\:setUsername\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: ../src/Factory/AdminUserFactory.php
+
+		-
+			message: '#^Parameter \#2 \$lastname of static method Synolia\\SyliusAdminOauthPlugin\\Factory\\AdminUserFactory\:\:setUsername\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: ../src/Factory/AdminUserFactory.php

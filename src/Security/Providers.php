@@ -6,9 +6,7 @@ namespace Synolia\SyliusAdminOauthPlugin\Security;
 
 final class Providers
 {
-    /**
-     * @var array|string[]
-     */
+    /** @var array|string[] */
     public array $availableProvidersAndControllers = [
         'google' => 'GoogleController',
         'microsoft' => 'MicrosoftController',
