@@ -14,6 +14,7 @@ final readonly class DomainInformationsResolver
 {
     public function __construct(
         private LocaleContextInterface $localeContext,
+        private AdminUserFactory $adminUserFactory,
     ) {
     }
 
@@ -26,7 +27,7 @@ final readonly class DomainInformationsResolver
             return [AzureResourceOwner::class => [
                 'propertyName' => 'microsoftId',
                 'userEmail' => $user->getUpn(),
-                'newUser' => AdminUserFactory::createByMicrosoftAccount($user, $this->localeContext->getLocaleCode()),
+                'newUser' => $this->adminUserFactory->createByMicrosoftAccount($user, $this->localeContext->getLocaleCode()),
             ]];
         }
 
@@ -34,7 +35,7 @@ final readonly class DomainInformationsResolver
             GoogleUser::class => [
                 'propertyName' => 'googleId',
                 'userEmail' => $user->getEmail(),
-                'newUser' => AdminUserFactory::createByGoogleAccount($user, $this->localeContext->getLocaleCode()),
+                'newUser' => $this->adminUserFactory->createByGoogleAccount($user, $this->localeContext->getLocaleCode()),
             ],
         ];
     }
