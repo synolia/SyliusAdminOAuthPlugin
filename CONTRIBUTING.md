@@ -9,6 +9,11 @@ $ make install    # optionally: make install SYLIUS_VERSION=2.3.0 SYMFONY_VERSIO
 It installs the plugin with the [Sylius Test Application](https://github.com/Sylius/TestApplication):
 Composer dependencies, frontend assets, database (migrations and fixtures, `test` environment by default).
 
+The frontend assets of the test application are built with Yarn 1 (classic): Yarn 2+ is not supported.
+
+Without `make`, run `composer install`, then `composer test-application:install`
+(database and frontend assets, in the `dev` environment unless `APP_ENV` is set, e.g. `APP_ENV=test composer test-application:install`).
+
 :information_source: Configure your database credentials and your OAuth client credentials
 (`SYNOLIA_ADMIN_OAUTH_*`) in `tests/TestApplication/.env.local` and/or `tests/TestApplication/.env.test.local`.
 
