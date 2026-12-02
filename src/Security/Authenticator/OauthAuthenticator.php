@@ -51,7 +51,7 @@ final class OauthAuthenticator extends OAuth2Authenticator
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function supports(Request $request): bool
     {
@@ -65,7 +65,7 @@ final class OauthAuthenticator extends OAuth2Authenticator
     }
 
     /**
-     * @inheritDoc
+     * {@inheritDoc}
      */
     public function authenticate(Request $request): Passport
     {
@@ -101,7 +101,7 @@ final class OauthAuthenticator extends OAuth2Authenticator
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): Response
     {
@@ -111,7 +111,7 @@ final class OauthAuthenticator extends OAuth2Authenticator
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function onAuthenticationFailure(Request $request, AuthenticationException $exception): RedirectResponse
     {

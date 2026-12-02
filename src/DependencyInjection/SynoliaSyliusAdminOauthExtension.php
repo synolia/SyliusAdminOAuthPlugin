@@ -17,7 +17,7 @@ final class SynoliaSyliusAdminOauthExtension extends AbstractResourceExtension i
     use PrependDoctrineMigrationsTrait;
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function load(array $configs, ContainerBuilder $container): void
     {

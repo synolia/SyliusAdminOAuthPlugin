@@ -23,7 +23,7 @@ final class AuthorizedDomainType extends AbstractResourceType
     }
 
     /**
-     * @inheritdoc
+     * {@inheritdoc}
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
