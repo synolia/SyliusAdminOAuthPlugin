@@ -8,7 +8,7 @@
     ],
     "license": "EUPL-1.2",
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "knpuniversity/oauth2-client-bundle": "^2.18",
         "league/oauth2-google": "^4.0",
         "sylius/sylius": "^2.2",
