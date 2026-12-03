@@ -16,6 +16,9 @@ grumphp:
             level: ~
             configuration: 'ruleset/phpstan.neon'
             use_grumphp_paths: false
+        twigcs:
+            path: 'templates/'
+            severity: error
         yamllint:
             parse_custom_tags: true
         phpcs:
