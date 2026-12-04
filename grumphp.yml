@@ -8,29 +8,28 @@ grumphp:
         jsonlint:
             detect_key_conflicts: true
         phplint:
-            exclude: ['vendor']
+            exclude: ['vendor', 'var']
             triggered_by: ['php']
-        phpmd:
-            ruleset: ['dev/.php_md.xml']
+        phpmd3:
+            ruleset: ['ruleset/.php_md.xml']
         phpstan:
             level: ~
-            configuration: 'dev/phpstan.neon'
+            configuration: 'ruleset/phpstan.neon'
             use_grumphp_paths: false
         yamllint:
             parse_custom_tags: true
-        phpcs:
-            standard: "dev"
-            warning_severity: 0
-            whitelist_patterns:
-                - "src"
-                - "tests"
-        phpcsfixer2:
-            config: 'dev/.php-cs-fixer.php'
-            verbose: true
-            diff: true
-            triggered_by: [ 'php' ]
+        ecs:
+            config: 'ruleset/ecs.php'
+            no-progress-bar: true
+        twigcs:
+            path: 'templates/'
+            severity: error
         phpmnd:
             directory: src
-        twigcs:
-            path: 'src/'
-            severity: error
+        phpcs:
+            standard: 'ruleset'
+            warning_severity: 0
+            whitelist_patterns:
+                - 'src'
+            exclude:
+                - 'PSR12.Files.FileHeader'

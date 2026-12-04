@@ -23,10 +23,12 @@
 
 ## Requirements
 
-|        | Version       |
-|:-------|:--------------|
-| PHP    | ^8.2          |
-| Sylius | ^1.12 or ^2.0 |
+|         | Version                                              |
+|:--------|:-----------------------------------------------------|
+| PHP     | ^8.3 (8.4+ for Symfony 8)                            |
+| Sylius  | ^2.2                                                 |
+| Symfony | ^7.4 \|\| ^8.0 (Symfony 8 requires Sylius 2.3)       |
+| Node    | 22, 24 or 26 (Sylius 2.3 requires ^22.13 or >= 24)   |
 
 ## Installation
 
@@ -61,14 +63,13 @@
 4. Create a config/routes/synolia_oauth.yaml to configure plugin's routes and to prefix them with 'admin':
    ```yaml
     synolia_oauth:
-        resource: '@SynoliaSyliusAdminOauthPlugin/config/routes[-legacy].yaml'
+        resource: '@SynoliaSyliusAdminOauthPlugin/config/routes.yaml'
         prefix: '/%sylius_admin.path_name%'
    ```
-5. Create a config/packages/synolia_oauth_config.yaml to import all required configs 
-   depending on which sylius version you use:
+5. Create a config/packages/synolia_oauth_config.yaml to import all required configs:
     ```yaml
     imports:
-      - { resource: "@SynoliaSyliusAdminOauthPlugin/config/app[-legacy].yaml" }
+      - { resource: "@SynoliaSyliusAdminOauthPlugin/config/app.yaml" }
     ```
 
 6. Add this trait to your App\Entity\User\AdminUser.php

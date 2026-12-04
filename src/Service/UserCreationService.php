@@ -35,8 +35,10 @@ final readonly class UserCreationService
 
         // 3) register user if its email doesn't exists
         if (!$userToReturn instanceof AdminUser) {
-            /** @var AdminUser */
-            return $this->registerUser($domainInformation, $user);
+            /** @var AdminUser $newUser */
+            $newUser = $this->registerUser($domainInformation, $user);
+
+            return $newUser;
         }
 
         return $userToReturn;
@@ -49,8 +51,10 @@ final readonly class UserCreationService
     {
         foreach ($domainInformation as $class => $properties) {
             if ($user instanceof $class && \is_string($properties['propertyName'])) {
-                /** @var AdminUser|null */
-                return $this->adminUserRepository->findOneBy([$properties['propertyName'] => $user->getId()]);
+                /** @var AdminUser|null $existingUser */
+                $existingUser = $this->adminUserRepository->findOneBy([$properties['propertyName'] => $user->getId()]);
+
+                return $existingUser;
             }
         }
 
@@ -64,8 +68,10 @@ final readonly class UserCreationService
     {
         foreach ($domainInformation as $class => $properties) {
             if ($user instanceof $class) {
-                /** @var AdminUser|null */
-                return $this->adminUserRepository->findOneBy(['email' => $properties['userEmail']]);
+                /** @var AdminUser|null $matchingUser */
+                $matchingUser = $this->adminUserRepository->findOneBy(['email' => $properties['userEmail']]);
+
+                return $matchingUser;
             }
         }
 

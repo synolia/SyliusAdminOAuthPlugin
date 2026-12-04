@@ -26,7 +26,7 @@ final class SynoliaSyliusAdminOauthExtension extends AbstractResourceExtension i
             'synolia_admin_oauth',
             $config['driver'],
             $config['resources'],
-            $container
+            $container,
         );
         $loader = new YamlFileLoader($container, new FileLocator(\dirname(__DIR__, 2) . '/config'));
         $loader->load('services.yaml');

@@ -1,0 +1,21 @@
+includes:
+    - phpstan-baseline.neon
+
+parameters:
+    level: max
+    reportUnmatchedIgnoredErrors: false
+    treatPhpDocTypesAsCertain: false
+    paths:
+        - ../src
+    bootstrapFiles:
+        - ../vendor/autoload.php
+    excludePaths:
+        - ../tests
+    ignoreErrors:
+        - identifier: missingType.iterableValue
+        - identifier: missingType.generics
+        # Plugin-specific ignores (with a comment explaining why) go below this line
+        # Used by the application AdminUser entity (see README), not by the plugin itself
+        -
+            identifier: trait.unused
+            path: ../src/Entity/User/CustomAdminUserTrait.php

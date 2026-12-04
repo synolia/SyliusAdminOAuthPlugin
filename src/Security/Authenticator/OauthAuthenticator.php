@@ -33,6 +33,7 @@ use Webmozart\Assert\Assert;
 final class OauthAuthenticator extends OAuth2Authenticator
 {
     private ?OauthClient $oauthClient = null;
+
     private ?string $provider = null;
 
     public function __construct(
@@ -83,6 +84,7 @@ final class OauthAuthenticator extends OAuth2Authenticator
                 // If there are no domains, login with plugin is disabled...
                 if (0 === \count($domains)) {
                     $translatedMessage = $this->translator->trans('synolia.sylius_admin_oauth.oauth_authentication.no_configured_domain');
+
                     throw new AuthenticationException($translatedMessage);
                 }
                 // ...else connect compared to authorized domains
@@ -92,8 +94,9 @@ final class OauthAuthenticator extends OAuth2Authenticator
                     }
                 }
                 $translatedMessage = $this->translator->trans('synolia.sylius_admin_oauth.oauth_authentication.domain_error');
+
                 throw new AuthenticationException($translatedMessage);
-            })
+            }),
         );
     }
 
@@ -103,7 +106,7 @@ final class OauthAuthenticator extends OAuth2Authenticator
     public function onAuthenticationSuccess(Request $request, TokenInterface $token, string $firewallName): Response
     {
         return new RedirectResponse(
-            $this->router->generate('sylius_admin_dashboard')
+            $this->router->generate('sylius_admin_dashboard'),
         );
     }
 
@@ -148,8 +151,10 @@ final class OauthAuthenticator extends OAuth2Authenticator
         };
     }
 
-    private function createOauthUserIfDomainCorrespond(AzureResourceOwner|GoogleUser $user, AuthorizedDomain $domain): ?AdminUser
-    {
+    private function createOauthUserIfDomainCorrespond(
+        AzureResourceOwner|GoogleUser $user,
+        AuthorizedDomain $domain,
+    ): ?AdminUser {
         if (
             $user instanceof GoogleUser &&
             null !== $user->getEmail() &&

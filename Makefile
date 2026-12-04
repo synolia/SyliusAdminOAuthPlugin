@@ -1,92 +1,67 @@
 .DEFAULT_GOAL := help
 SHELL=/bin/bash
-COMPOSER_ROOT=composer
-TEST_DIRECTORY=tests/Application
-INSTALL_DIRECTORY=install/Application
-CONSOLE=cd ${TEST_DIRECTORY} && php bin/console -e test
-COMPOSER=cd ${TEST_DIRECTORY} && composer
-YARN=cd ${TEST_DIRECTORY} && yarn
+COMPOSER_BIN=composer
+APP_ENV ?= test
+CONSOLE=vendor/bin/console -e $(APP_ENV)
 
-SYLIUS_VERSION=2.0
-SYMFONY_VERSION=7.2
-PHP_VERSION=8.2
-PLUGIN_NAME=synolia/sylius-admin-oauth-plugin
+# Leave empty to install the latest versions allowed by composer.json (local development).
+# Set them to restrict the versions (CI), e.g. `make install SYLIUS_VERSION=2.3.0 SYMFONY_VERSION=8.1`.
+SYLIUS_VERSION ?=
+SYMFONY_VERSION ?=
 
 ###
 ### DEVELOPMENT
 ### ¯¯¯¯¯¯¯¯¯¯¯
 
-install: sylius ## Install Plugin on Sylius [SYLIUS_VERSION=2.0.0] [SYMFONY_VERSION=7.2] [PHP_VERSION=8.2]
+install: dependencies frontend database ## Install Plugin with Sylius Test Application [SYLIUS_VERSION=2.3.0] [SYMFONY_VERSION=8.1]
+	$(CONSOLE) cache:clear
 .PHONY: install
 
-reset: ## Remove dependencies
-ifneq ("$(wildcard ${TEST_DIRECTORY}/bin/console)","")
-	${CONSOLE} doctrine:database:drop --force --if-exists || true
+reset: ## Remove dependencies and database
+ifneq ("$(wildcard vendor/bin/console)","")
+	$(CONSOLE) doctrine:database:drop --force --if-exists || true
 endif
-	rm -rf ${TEST_DIRECTORY}
+	rm -rf var/ vendor/ node_modules composer.lock
 .PHONY: reset
 
-phpunit: phpunit-configure phpunit-run ## Run PHPUnit
+phpunit: ## Run PHPUnit
+	vendor/bin/phpunit
 .PHONY: phpunit
+
+serve: ## Start the Symfony local web server (Sylius Test Application) [APP_ENV=test]
+	APP_ENV=$(APP_ENV) symfony server:start -d
+.PHONY: serve
+
+grumphp: ## Run GrumPHP
+	vendor/bin/grumphp run
+.PHONY: grumphp
 
 ###
 ### OTHER
 ### ¯¯¯¯¯¯
 
-sylius: sylius-standard update-dependencies install-plugin install-sylius
-.PHONY: sylius
-
-sylius-standard:
-ifeq ($(shell [[ $(SYLIUS_VERSION) == *dev ]] && echo true ),true)
-	${COMPOSER_ROOT} create-project sylius/sylius-standard:${SYLIUS_VERSION} ${TEST_DIRECTORY} --no-install --no-scripts
-else
-	${COMPOSER_ROOT} create-project sylius/sylius-standard ${TEST_DIRECTORY} "~${SYLIUS_VERSION}" --no-install --no-scripts
+dependencies:
+ifneq ($(SYLIUS_VERSION),)
+	$(COMPOSER_BIN) require --no-update --no-scripts sylius/sylius:"~$(SYLIUS_VERSION)"
+	$(COMPOSER_BIN) require --dev --no-update --no-scripts sylius/test-application:"~$(SYLIUS_VERSION)@alpha"
 endif
-	${COMPOSER} config allow-plugins true
-ifeq ($(shell [[ $(SYLIUS_VERSION) == *dev ]] && echo true ),true)
-	${COMPOSER} require sylius/sylius:"${SYLIUS_VERSION}"
-else
-	${COMPOSER} require sylius/sylius:"~${SYLIUS_VERSION}"
+ifneq ($(SYMFONY_VERSION),)
+	# extra.symfony.require is only applied by Symfony Flex when it is loaded before the dependency resolution
+	$(COMPOSER_BIN) global show symfony/flex > /dev/null 2>&1 || ($(COMPOSER_BIN) global config --no-plugins allow-plugins.symfony/flex true && $(COMPOSER_BIN) global require --no-progress --no-scripts --no-plugins symfony/flex)
+	# Pin the minor version: "~8.0" would also allow 8.1
+	$(COMPOSER_BIN) config extra.symfony.require "$(SYMFONY_VERSION).*"
 endif
+	$(COMPOSER_BIN) update --no-progress -n
+.PHONY: dependencies
 
-update-dependencies:
-	${COMPOSER} config extra.symfony.require "~${SYMFONY_VERSION}"
-	${COMPOSER} update --no-progress -n
+# The frontend and database steps are composer scripts, so that the test application can also be installed without make
+frontend:
+	APP_ENV=$(APP_ENV) $(COMPOSER_BIN) run-script test-application:front
+.PHONY: frontend
 
-install-plugin:
-	${COMPOSER} config repositories.plugin '{"type": "path", "url": "../../"}'
-	${COMPOSER} config extra.symfony.allow-contrib true
-	${COMPOSER} config minimum-stability "dev"
-	${COMPOSER} config prefer-stable true
-	${COMPOSER} req ${PLUGIN_NAME}:* --prefer-source --no-scripts
-ifneq ("$(wildcard ${INSTALL_DIRECTORY})","")
-	cp -r ${INSTALL_DIRECTORY} tests
-endif
-ifneq ("$(wildcard tests/data)","")
-	cp -r tests/data/* ${TEST_DIRECTORY}/
-endif
-
-	echo "SYNOLIA_ADMIN_OAUTH_GOOGLE_CLIENT_ID=" >>  ${TEST_DIRECTORY}/.env
-	echo "SYNOLIA_ADMIN_OAUTH_GOOGLE_CLIENT_SECRET=" >>  ${TEST_DIRECTORY}/.env
-	echo "SYNOLIA_ADMIN_OAUTH_MICROSOFT_CLIENT_ID=" >>  ${TEST_DIRECTORY}/.env
-	echo "SYNOLIA_ADMIN_OAUTH_MICROSOFT_CLIENT_SECRET=" >>  ${TEST_DIRECTORY}/.env
-
-install-sylius:
-	${CONSOLE} doctrine:database:create --if-not-exists
-	${CONSOLE} doctrine:migrations:migrate -n
-	${CONSOLE} sylius:fixtures:load default -n
-	${YARN} install
-	${YARN} build
-	${CONSOLE} cache:clear
-
-phpunit-configure:
-	cp phpunit.xml.dist ${TEST_DIRECTORY}/phpunit.xml
-
-phpunit-run:
-	cd ${TEST_DIRECTORY} && ./vendor/bin/phpunit
-
-grumphp: ## Run GrumPHP
-	vendor/bin/grumphp run
+database:
+	APP_ENV=$(APP_ENV) $(COMPOSER_BIN) run-script test-application:database
+.PHONY: database
 
 help: SHELL=/bin/bash
 help: ## Display this help

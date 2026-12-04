@@ -8,57 +8,75 @@
     ],
     "license": "EUPL-1.2",
     "require": {
-        "php": "^8.2",
+        "php": "^8.3",
         "knpuniversity/oauth2-client-bundle": "^2.18",
         "league/oauth2-google": "^4.0",
-        "sylius/sylius": "^2.0",
+        "sylius/sylius": "^2.2",
         "thenetworg/oauth2-azure": "^2.2",
         "webmozart/assert": "^1.11"
     },
     "require-dev": {
-        "friendsofphp/php-cs-fixer": "3.66.0",
-        "friendsoftwig/twigcs": "6.5.0",
-        "j13k/yaml-lint": "1.1.6",
+        "friendsoftwig/twigcs": "6.7.0",
         "php-parallel-lint/php-parallel-lint": "1.4.0",
-        "phpmd/phpmd": "2.15.0",
-        "phpro/grumphp": "2.10.0",
+        "phpmd/phpmd": "3.0.0",
+        "phpro/grumphp": "2.27.2",
         "phpstan/extension-installer": "1.4.3",
-        "phpstan/phpstan": "2.0.4",
-        "phpstan/phpstan-doctrine": "2.0.1",
-        "phpstan/phpstan-phpunit": "2.0.3",
-        "phpstan/phpstan-strict-rules": "2.0.1",
+        "phpstan/phpstan": "2.3.7",
+        "phpstan/phpstan-doctrine": "2.1.2",
+        "phpstan/phpstan-phpunit": "2.1.6",
+        "phpstan/phpstan-strict-rules": "2.1.2",
         "phpstan/phpstan-webmozart-assert": "2.0.0",
-        "phpunit/phpunit": "9.6.22",
-        "povils/phpmnd": "3.5.0",
-        "rector/rector": "2.0.4",
-        "seld/jsonlint": "1.11.0",
-        "squizlabs/php_codesniffer": "3.11.2",
-        "sylius-labs/coding-standard": "4.4.0",
-        "symfony/browser-kit": "6.4.13",
-        "symfony/debug-bundle": "6.4.13",
-        "symfony/dotenv": "6.4.16"
+        "phpunit/phpunit": "12.5.45",
+        "povils/phpmnd": "3.6.2",
+        "rector/rector": "2.9.2",
+        "seld/jsonlint": "1.12.2",
+        "squizlabs/php_codesniffer": "3.13.6",
+        "sylius-labs/coding-standard": "4.5.1",
+        "sylius/test-application": "^2.2@alpha",
+        "symfony/browser-kit": "^7.4 || ^8.0",
+        "symfony/css-selector": "^7.4 || ^8.0"
     },
     "config": {
         "sort-packages": true,
         "allow-plugins": {
             "dealerdirect/phpcodesniffer-composer-installer": true,
-            "symfony/thanks": true,
             "phpro/grumphp": true,
             "phpstan/extension-installer": true,
-            "php-http/discovery": true
+            "php-http/discovery": true,
+            "symfony/flex": true,
+            "symfony/runtime": true
         }
     },
     "autoload": {
         "psr-4": {
-            "Synolia\\SyliusAdminOauthPlugin\\": "src/",
-            "Synolia\\Tests\\SyliusAdminOauthPlugin\\": "tests/"
+            "Synolia\\SyliusAdminOauthPlugin\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\Synolia\\SyliusAdminOauthPlugin\\TestApplication\\": "tests/TestApplication/src/",
+            "Tests\\Synolia\\SyliusAdminOauthPlugin\\": "tests/"
         }
     },
     "prefer-stable": true,
     "scripts": {
-        "fix": "php-cs-fixer fix --config=dev/.php-cs-fixer.php",
-        "grumphp": "grumphp run --ansi",
-        "phpstan": "phpstan analyse -c dev/phpstan.neon --ansi",
-        "phpunit": "composer phpunit"
+        "test-application:install": [
+            "@test-application:database",
+            "@test-application:front"
+        ],
+        "test-application:database": [
+            "vendor/bin/console doctrine:database:drop --if-exists --force -n",
+            "vendor/bin/console doctrine:database:create -n",
+            "vendor/bin/console doctrine:migrations:migrate -n",
+            "vendor/bin/console sylius:fixtures:load -n"
+        ],
+        "test-application:front": [
+            "yarn --cwd vendor/sylius/test-application install",
+            "yarn --cwd vendor/sylius/test-application build",
+            "vendor/bin/console assets:install -n vendor/sylius/test-application/public"
+        ]
+    },
+    "extra": {
+        "public-dir": "vendor/sylius/test-application/public"
     }
 }

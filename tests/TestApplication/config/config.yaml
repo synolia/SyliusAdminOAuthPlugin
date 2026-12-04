@@ -1,0 +1,33 @@
+imports:
+    - { resource: "@SynoliaSyliusAdminOauthPlugin/config/app.yaml" }
+
+doctrine:
+    orm:
+        mappings:
+            TestApplication:
+                is_bundle: false
+                type: attribute
+                dir: '%kernel.project_dir%/../../../tests/TestApplication/src/Entity'
+                prefix: Tests\Synolia\SyliusAdminOauthPlugin\TestApplication\Entity
+
+sylius_user:
+    resources:
+        admin:
+            user:
+                classes:
+                    model: Tests\Synolia\SyliusAdminOauthPlugin\TestApplication\Entity\User\AdminUser
+
+security:
+    firewalls:
+        admin:
+            custom_authenticators:
+                - Synolia\SyliusAdminOauthPlugin\Security\Authenticator\OauthAuthenticator
+
+services:
+    # security.access_control cannot be extended outside the test application's security.yaml:
+    # the OAuth routes are made public by decorating the access map instead (see README, installation step 3)
+    Tests\Synolia\SyliusAdminOauthPlugin\TestApplication\Security\OauthAccessMap:
+        decorates: security.access_map
+        arguments:
+            - '@.inner'
+            - '%sylius.security.admin_regex%'

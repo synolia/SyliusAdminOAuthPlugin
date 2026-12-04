@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace Tests\Synolia\SyliusAdminOauthPlugin\PHPUnit;
 
-use App\Entity\User\AdminUser;
 use Doctrine\ORM\EntityManager;
 use Symfony\Bundle\FrameworkBundle\KernelBrowser;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
+use Tests\Synolia\SyliusAdminOauthPlugin\TestApplication\Entity\User\AdminUser;
 
 /**
  * @internal
